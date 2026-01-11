@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Guidance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Single diagonal purple comet -->
+<div class="comet comet-diagonal"></div>
+
+<nav class="navbar">
+    <div class="container">
+        <h1>AI Career Guidance</h1>
+
+        <ul id="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li>
+                <button id="theme-toggle" type="button" aria-label="Toggle theme">
+                    🌙
+                </button>
+            </li>
+        </ul>
+
+        <div class="burger" id="burger" aria-label="Menu" role="button">
+            ☰
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <section class="hero fade-in">
+        <h2>AI Career Skill Gap Analyzer</h2>
+        <p>
+            Upload your resume and discover best-fit roles,
+            skill gaps, and personalized learning roadmaps.
+        </p>
+    </section>
+
+    <section class="form-section fade-in">
+        <form
+            action="/analyze"
+            method="post"
+            enctype="multipart/form-data"
+            class="glass-form"
+        >
+            <label>Upload Resume</label>
+            <input type="file" name="resume" required>
+            <button type="submit">Analyze Resume</button>
+        </form>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 AI Career Guidance System</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

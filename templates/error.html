@@ -1,0 +1,69 @@
+
+<!-- new code -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Multiple Comets -->
+<div class="comet"></div>
+
+<nav class="navbar">
+    <div class="container">
+        <h1>AI Career Guidance</h1>
+
+        <ul id="nav-links">
+            <li><a href="/">Home</a></li>
+            <li>
+                <button id="theme-toggle" type="button" aria-label="Toggle theme">
+                    🌙
+                </button>
+            </li>
+        </ul>
+
+        <!-- Hamburger -->
+        <div class="burger" id="burger" aria-label="Menu" role="button">
+            ☰
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero fade-in">
+        <h2>Something Went Wrong</h2>
+        <p>
+            An unexpected error occurred while processing your request.
+        </p>
+    </section>
+
+    <section class="fade-in">
+        <div class="skill-list">
+            <li style="color:#fca5a5; border-color:#fca5a5;">
+                {{ error }}
+            </li>
+        </div>
+    </section>
+
+    <section class="fade-in">
+        <a href="/">
+            <button>Go Back to Home</button>
+        </a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 AI Career Guidance System</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

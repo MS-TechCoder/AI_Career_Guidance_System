@@ -1,0 +1,86 @@
+
+
+<!-- new code -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Gap Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Multiple Comets -->
+<div class="comet"></div>
+
+<nav class="navbar">
+    <div class="container">
+        <h1>AI Career Guidance</h1>
+
+        <ul id="nav-links">
+            <li><a href="/">Home</a></li>
+            <li>
+                <button id="theme-toggle" type="button" aria-label="Toggle theme">
+                    🌙
+                </button>
+            </li>
+        </ul>
+
+        <!-- Hamburger -->
+        <div class="burger" id="burger" aria-label="Menu" role="button">
+            ☰
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero fade-in">
+        <h2>{{ role }} – Skill Gap Analysis</h2>
+        <p>
+            Below is a breakdown of your current skills and the areas you can improve
+            to become job-ready for this role.
+        </p>
+    </section>
+
+    <section class="fade-in">
+        <h3>Skills You Already Have</h3>
+        <ul class="skill-list">
+            {% for skill in skills_present %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="fade-in">
+        <h3>Skill Gaps</h3>
+        {% if skill_gap %}
+            <ul class="skill-list">
+                {% for skill in skill_gap %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="fade-in">🎉 You already match all required skills for this role.</p>
+        {% endif %}
+    </section>
+
+    <section class="fade-in">
+        <form action="/generate_roadmap" method="post">
+            <input type="hidden" name="role" value="{{ role }}">
+            <button type="submit">Generate Learning Roadmap</button>
+        </form>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 AI Career Guidance System</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

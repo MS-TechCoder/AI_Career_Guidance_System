@@ -1,0 +1,6 @@
+# Saved / downloaded models
+model_saved/
+
+# Python cache
+__pycache__/
+*.pyc

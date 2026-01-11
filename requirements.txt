@@ -1,0 +1,10 @@
+flask
+spacy
+pandas
+PyPDF2
+python-docx
+# pip install -r requirements.txt ->  type inside the terminal to install all dependencies
+# BERT / Transformers
+torch
+transformers
+sentence-transformers
