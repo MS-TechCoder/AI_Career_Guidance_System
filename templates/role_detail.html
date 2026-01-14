@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ role }} – Career Readiness</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Background comet -->
+<div class="comet"></div>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="container">
+        <h1>AI Career Guidance</h1>
+
+        <ul id="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><button id="theme-toggle">🌙</button></li>
+        </ul>
+
+        <div class="burger" id="burger">☰</div>
+    </div>
+</nav>
+
+<!-- ================= MAIN ================= -->
+<main class="container">
+
+    <!-- Hero -->
+    <section class="hero fade-in">
+        <h2>{{ role }} – Career Readiness</h2>
+        <p>
+            Below is a personalized analysis of your skills and a learning roadmap
+            designed specifically for this role.
+        </p>
+    </section>
+
+    <!-- === Back Button === -->
+    <div class="back-btn-wrapper fade-in">
+        <a href="/recommendations" class="back-glass-btn">
+            ← Back to Job Recommendations
+        </a>
+    </div>
+
+    <!-- ================= ACTION BUTTONS ================= -->
+    <section class="action-glass-wrapper fade-in">
+        <div class="action-glass-card">
+
+            <form action="/view_skill_gap" method="post">
+                <input type="hidden" name="role" value="{{ role }}">
+                <button class="glass-action-btn" type="submit">
+                    View Skill Gap Analysis
+                </button>
+            </form>
+
+            <form action="/generate_roadmap" method="post">
+                <input type="hidden" name="role" value="{{ role }}">
+                <button class="glass-action-btn secondary" type="submit">
+                    Generate Learning Roadmap
+                </button>
+            </form>
+
+        </div>
+    </section>
+
+    <!-- ================= SHIMMER LOADER ================= -->
+    <div id="detail-shimmer">
+        <div class="shimmer shimmer-card"></div>
+        <div class="shimmer shimmer-card"></div>
+    </div>
+
+    <div id="detail-content" style="display:none;">
+
+        <!-- ================= READINESS SCORE ================= -->
+        {% if readiness is defined and readiness %}
+        <section class="readiness-section fade-in">
+
+            <div class="readiness-card">
+                <div
+                    class="readiness-ring"
+                    style="--score: {{ readiness.score }};">
+                    <span class="readiness-value">
+                        {{ readiness.score }}%
+                    </span>
+                </div>
+
+                <div class="readiness-text">
+                    <h3>Career Readiness</h3>
+                    <p>{{ readiness.summary }}</p>
+                </div>
+            </div>
+
+        </section>
+        {% endif %}
+
+        <!-- ================= READINESS EXPLANATION ================= -->
+        {% if readiness is defined and readiness.details %}
+        <div class="readiness-explain fade-in">
+            {% if readiness.details.weak_skills %}
+                <p>
+                    <strong>Focus first on:</strong>
+                    {{ readiness.details.weak_skills | join(", ") }}
+                </p>
+            {% endif %}
+
+            {% if readiness.details.partial_skills %}
+                <p>
+                    <strong>You are close in:</strong>
+                    {{ readiness.details.partial_skills | join(", ") }}
+                </p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        
+
+
+    {% if skill_gap %}
+<section class="fade-in">
+    <h3>Skill Gap Analysis</h3>
+
+    <!-- ===== WEAK SKILLS ===== -->
+    {% if skill_gap | selectattr("status", "equalto", "Weak") | list %}
+    <div class="skill-group">
+        <h4 class="skill-group-title weak">Needs Strong Focus</h4>
+        <ul class="skill-list">
+            {% for item in skill_gap if item.status == "Weak" %}
+                {% set similarity_percent = (item.similarity * 100) | int %}
+                <li class="skill-card">
+                    
+
+                    <div class="skill-card-header">
+                        <span class="skill-name">{{ item.skill }}</span>
+
+                        <span class="skill-badge weak">Weak</span>
+
+                    </div>
+
+                    <div class="progress-wrapper">
+    <div class="progress-label">
+        {{ similarity_percent }}%
+    </div>
+
+    <div class="progress-bar">
+        <div
+            class="progress-fill weak"
+            style="--progress: {{ similarity_percent }};">
+        </div>
+    </div>
+</div>
+
+                    <div class="skill-hint">
+                        Critical gap — start learning from fundamentals
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- ===== PARTIAL SKILLS ===== -->
+    {% if skill_gap | selectattr("status", "equalto", "Partial") | list %}
+    <div class="skill-group">
+        <h4 class="skill-group-title partial">Almost There</h4>
+        <ul class="skill-list">
+            {% for item in skill_gap if item.status == "Partial" %}
+                {% set similarity_percent = (item.similarity * 100) | int %}
+                <li class="skill-card">
+                    <div class="skill-card-header">
+                        <span class="skill-name">{{ item.skill }}</span>
+
+                        <span class="skill-badge partial">Partial</span>
+
+                    </div>
+
+                    <div class="progress-wrapper">
+    <div class="progress-label">
+        {{ similarity_percent }}%
+    </div>
+
+    <div class="progress-bar">
+        <div
+            class="progress-fill partial"
+            style="--progress: {{ similarity_percent }};">
+        </div>
+    </div>
+</div>
+
+                    <div class="skill-hint">
+                        You know related concepts — quick upskilling needed
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- ===== STRONG SKILLS ===== -->
+    {% if skill_gap | selectattr("status", "equalto", "Strong") | list %}
+    <div class="skill-group">
+        <h4 class="skill-group-title strong">Already Strong</h4>
+        <ul class="skill-list">
+            {% for item in skill_gap if item.status == "Strong" %}
+                {% set similarity_percent = (item.similarity * 100) | int %}
+                <li class="skill-card">
+                    <div class="skill-card-header">
+                        <span class="skill-name">{{ item.skill }}</span>
+
+                        <span class="skill-badge strong">Strong</span>
+
+                    </div>
+
+
+                    <div class="progress-wrapper">
+    <div class="progress-label">
+        {{ similarity_percent }}%
+    </div>
+
+    <div class="progress-bar">
+        <div
+            class="progress-fill strong"
+            style="--progress: {{ similarity_percent }};">
+        </div>
+    </div>
+</div>
+
+                    <div class="skill-hint">
+                        You are already proficient in this skill
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+</section>
+{% endif %}
+
+
+        <!-- ================= ROADMAP ================= -->
+        <!-- {% if roadmap %}
+        <section class="fade-in">
+            <h3>Learning Roadmap</h3>
+            <ul class="skill-list">
+
+                {% for step in roadmap %}
+                <li class="roadmap-step">
+                    <div class="roadmap-week">
+                        {{ step.week_range }}
+                    </div>
+
+                    <div class="roadmap-skill">
+                        {{ step.skill }} — {{ step.gap_status }}
+                    </div>
+
+                    <div class="roadmap-effort">
+                        {{ step.recommended_effort }}
+                    </div>
+                </li>
+                {% endfor %}
+
+            </ul>
+        </section>
+        {% endif %} -->
+
+
+
+        {% if roadmap %}
+<section class="fade-in">
+    <h3>Learning Roadmap</h3>
+
+    <div class="timeline">
+        {% for step in roadmap %}
+        <div class="timeline-item fade-in">
+
+            <div class="timeline-marker"></div>
+
+            <div class="timeline-content">
+                <div class="timeline-week">
+                    {{ step.week_range }}
+                </div>
+
+                <div class="timeline-skill">
+                    {{ step.skill }}
+                </div>
+
+                <div class="timeline-status {{ step.gap_status | lower }}">
+                    Focus: {{ step.gap_status }}
+                </div>
+
+                <div class="timeline-effort">
+                    ⏱ {{ step.recommended_effort }}
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+    </div>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 AI Career Guidance System</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -12,46 +12,6 @@
 </head>
 <body>
 
-<!-- <div class="comet"></div>
-
-<nav class="navbar">
-    <div class="container">
-        <h1>AI Career Guidance</h1>
-        <ul>
-            <li><a href="/">Home</a></li>
-        </ul>
-    </div>
-</nav>
-
-<main class="container">
-    <section class="hero fade-in">
-        <h2>Recommended Job Roles</h2>
-        <p>Based on your resume, these roles best match your profile.</p>
-    </section>
-
-    {% for role in role_matches %}
-        <form action="/select_role" method="post" class="roadmap-card fade-in">
-            <input type="hidden" name="role" value="{{ role.name }}">
-            <button type="submit">
-                {{ role.name }} — {{ role.score }}% match
-            </button>
-        </form>
-    {% endfor %}
-</main>
-
-<footer class="footer">
-    <div class="container">
-        <p>&copy; 2026 AI Career Guidance System</p>
-    </div>
-</footer>
-
-<script src="{{ url_for('static', filename='js/main.js') }}"></script>
-</body>
-</html> -->
-
-
-
-
 <!-- Multiple Comets -->
 <div class="comet"></div>
 
@@ -81,6 +41,14 @@
         <p>Based on your resume, these roles best match your profile.</p>
     </section>
 
+    <!-- shimmer effect looks -->
+    <div id="role-shimmer">
+    <div class="shimmer shimmer-btn"></div>
+    <div class="shimmer shimmer-btn"></div>
+    <div class="shimmer shimmer-btn"></div>
+</div>
+
+<div id="role-content" style="display:none;">
     {% for role in role_matches %}
         <form action="/select_role" method="post" class="roadmap-card fade-in">
             <input type="hidden" name="role" value="{{ role.name }}">
@@ -89,6 +57,7 @@
             </button>
         </form>
     {% endfor %}
+    </div>
 </main>
 
 <footer class="footer">

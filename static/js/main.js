@@ -33,3 +33,38 @@ document.addEventListener("DOMContentLoaded", () => {
         navLinks.classList.toggle("nav-active");
     });
 });
+
+
+window.addEventListener("load", () => {
+    const roleShimmer = document.getElementById("role-shimmer");
+    const roleContent = document.getElementById("role-content");
+
+    if (roleShimmer && roleContent) {
+        setTimeout(() => {
+            roleShimmer.style.display = "none";
+            roleContent.style.display = "block";
+        }, 600);
+    }
+
+    const detailShimmer = document.getElementById("detail-shimmer");
+    const detailContent = document.getElementById("detail-content");
+
+    if (detailShimmer && detailContent) {
+        setTimeout(() => {
+            detailShimmer.style.display = "none";
+            detailContent.style.display = "block";
+        }, 600);
+    }
+});
+
+
+// Readiness ring animation safety
+document.addEventListener("DOMContentLoaded", () => {
+    const ring = document.querySelector(".readiness-ring");
+    if (ring) {
+        ring.style.animation = "none";
+        ring.offsetHeight; // force reflow
+        ring.style.animation = null;
+    }
+});
+
