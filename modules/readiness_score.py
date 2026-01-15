@@ -36,8 +36,11 @@ def calculate_readiness(skill_gap):
     total_severity = 0.0
     max_severity = len(skill_gap) * 1.0
 
+    
     weak_skills = []
     partial_skills = []
+
+    
 
     for item in skill_gap:
         status = item.get("status", "Weak")

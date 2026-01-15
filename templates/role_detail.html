@@ -90,6 +90,13 @@
                 <div class="readiness-text">
                     <h3>Career Readiness</h3>
                     <p>{{ readiness.summary }}</p>
+
+
+                    
+
+    
+
+        
                 </div>
             </div>
 
@@ -117,6 +124,20 @@
 
         
 
+        {% if explanation %}
+<section class="fade-in why-role-section">
+    <h3>💡Why this role?</h3>
+    <ul class="why-role-list">
+        {% for point in explanation %}
+            <li>{{ point }}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+
+
+        <!--  Skill Gap Analysis -->
 
     {% if skill_gap %}
 <section class="fade-in">

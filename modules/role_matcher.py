@@ -202,6 +202,9 @@
 import pandas as pd
 from modules.semantic_matcher import semantic_similarity
 
+from modules.semantic_job_matcher import semantic_job_match
+
+
 ROLE_SKILL_MAP_PATH = "datasets/role_skill_map.csv"
 
 
@@ -232,11 +235,19 @@ def load_role_skill_map():
     return role_skill_map
 
 
-def calculate_role_match(skills_present):
+# def calculate_role_match(skills_present):
+
+def calculate_role_match(skills_present, resume_text=None):
+
     """
     Hybrid role matching:
     70% semantic (BERT) + 30% exact overlap
     """
+
+    semantic_scores = {}
+
+    if resume_text:
+        semantic_scores = semantic_job_match(resume_text)
 
     role_skill_map = load_role_skill_map()
     role_matches = []
@@ -264,8 +275,24 @@ def calculate_role_match(skills_present):
         )
 
         # --- Hybrid scoring ---
-        final_score = (0.7 * semantic_score) + (0.3 * exact_overlap)
-        match_percentage = int(final_score * 100)
+        # final_score = (0.7 * semantic_score) + (0.3 * exact_overlap)
+        # match_percentage = int(final_score * 100)
+
+#         rule_score = match_percentage / 100
+#         semantic_score = semantic_scores.get(role, 0)
+
+#         final_score = int((0.6 * rule_score + 0.4 * semantic_score) * 100
+# )
+
+    # --- Rule-based score ---
+        rule_score = exact_overlap  # already between 0–1
+
+    # --- Semantic score ---
+        semantic_score = semantic_scores.get(role, 0)
+
+    # --- Hybrid final score ---
+        match_percentage = int((0.6 * rule_score + 0.4 * semantic_score) * 100)
+
 
         # Cap confidence
         match_percentage = min(match_percentage, 90)

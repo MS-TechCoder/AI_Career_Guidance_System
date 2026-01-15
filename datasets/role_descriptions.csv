@@ -1,0 +1,6 @@
+role,description
+Data Scientist,"Analyze structured and unstructured data, build machine learning models, work with Python, statistics, SQL, Pandas, NumPy, and data visualization tools."
+Backend Developer,"Design and develop server-side applications, APIs, databases, authentication systems using Python, Flask, Django, SQL, Docker, and cloud services."
+ML Engineer,"Build, train, deploy, and optimize machine learning and deep learning models using Python, TensorFlow, PyTorch, and MLOps pipelines."
+Frontend Developer,"Develop responsive user interfaces using JavaScript, React, HTML, CSS, and modern frontend tooling."
+DevOps Engineer,"Automate deployment pipelines, manage cloud infrastructure, containers, CI/CD, Docker, Kubernetes, and monitoring systems."

@@ -664,6 +664,8 @@ body::before {
     margin-bottom: 18px;
 }
 
+
+
 .skill-card-header {
     display: flex;
     justify-content: space-between;
@@ -938,6 +940,9 @@ body::before {
     color: #ddd6fe;
 }
 
+
+
+
 /* ================= READINESS UI POLISH ================= */
 
 /* Smooth ring animation */
@@ -1009,6 +1014,41 @@ body::before {
         opacity: 1;
         transform: scale(1);
     }
+}
+
+
+/* ================= WHY ROLE SECTION ================= */
+.why-role-section {
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(124, 124, 255, 0.15);
+    border: 1px solid rgba(124, 124, 255, 0.35);
+    backdrop-filter: blur(14px);
+}
+
+.why-role-section h3 {
+    margin-bottom: 12px;
+    color: #eef2ff;
+}
+
+.why-role-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.why-role-list li {
+    margin-bottom: 10px;
+    color: #c7d2fe;
+    position: relative;
+    padding-left: 20px;
+}
+
+.why-role-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #a78bfa;
 }
 
 /* ================= ROADMAP TIMELINE ================= */
@@ -1112,3 +1152,6 @@ body::before {
         0 0 60px rgba(124, 124, 255, 0.15);
     border-color: rgba(124, 124, 255, 0.7);
 }
+
+
+
